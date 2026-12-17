@@ -395,7 +395,6 @@ if (!live) {
   setStatus("local");
   $("#foot").textContent = "No tally address is set in this page, so only your own votes show. Set ENDPOINT at the top of the script to share votes.";
 } else {
-  $("#foot").textContent = "Each browser can hold one vote per color pair. Votes are anonymous.";
   refresh();
   setInterval(refresh, REFRESH_MS);
 }
