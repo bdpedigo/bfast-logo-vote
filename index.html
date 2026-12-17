@@ -53,7 +53,7 @@
   .bulk .vbtn { min-width: 0; padding: 3px 6px; }
   .rowhead .label { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
   .colhead { gap: 4px; }
-  .axis-note { grid-column: 1 / -1; font-size: 12px; color: var(--gray2); margin-bottom: 4px; }
+  .axis-note { grid-column: 1 / -1; font-size: 15px; color: var(--gray2); margin-bottom: 8px; line-height: 1.4; }
   .cell { border-radius: 10px; padding: 8px 6px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px;
           transition: background .15s; }
   .cell:hover { background: var(--page1); }
@@ -103,14 +103,13 @@
     <use href="#lens" fill="#6464FF"/><use href="#wheel" fill="#FF6E00"/>
     <use href="#wm1" fill="#737373"/><use href="#wm2" fill="#000000"/>
   </svg>
-  <h1>Which colour pair should the BFAST wheel use?</h1>
-  <p class="lede">Vote on as many as you like. Can vote on an entire column or row. Exact logo may change, we are focused on the colors.</p>
+  <h1>Which color pair should the BFAST wheel use?</h1>
 </header>
 
 <main>
   <div class="bar">
     <div class="tabs" role="tablist" aria-label="View">
-      <button role="tab" id="tab-grid" aria-selected="true" aria-controls="view-grid">By colour</button>
+      <button role="tab" id="tab-grid" aria-selected="true" aria-controls="view-grid">By color</button>
       <button role="tab" id="tab-rank" aria-selected="false" aria-controls="view-rank">Ranked</button>
     </div>
     <div class="status" id="status"><span class="dot"></span><span id="status-text">Loading…</span></div>
@@ -135,8 +134,8 @@
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyEVSo2XtkoVdHddUvusRDRi5NFpeG45Y5hBL2HFPsTmiQi7EvzHk_xofgYayTQFmw3/exec";
 
 const COLORS = {"blue": "#6464FF", "violet": "#8246E1", "maroon": "#CD0F55", "teal": "#00A59B", "green": "#CDEB05", "rose": "#FF00FF", "orange": "#FF6E00", "ochre": "#DC9600", "yellow": "#FFEB23", "black": "#000000", "white": "#FFFFFF"};
-const ROWS = ["blue", "violet", "maroon", "teal", "green", "rose", "orange", "ochre", "yellow", "black"];   // circle colours
-const COLS = ["blue", "violet", "maroon", "teal", "green", "rose", "orange", "ochre", "yellow", "black", "white"];   // wheel colours
+const ROWS = ["blue", "violet", "maroon", "teal", "green", "rose", "orange", "ochre", "yellow", "black"];   // circle colors
+const COLS = ["blue", "violet", "maroon", "teal", "green", "rose", "orange", "ochre", "yellow", "black", "white"];   // wheel colors
 const REFRESH_MS = 30000;
 
 const combos = [];
@@ -242,7 +241,7 @@ function paintMine() {
 function buildMatrix() {
   const m = $("#matrix");
   m.style.setProperty("--cols", COLS.length);
-  m.append(el("div", { class: "axis-note", text: "Rows: circle colour. Columns: wheel colour." }));
+  m.append(el("div", { class: "axis-note", text: "Your personal votes are remembered in this browser. Vote on as many as you like. Can vote on an entire column or row." }));
   m.append(el("div"));
   for (const w of COLS) {
     const chip = el("span", { class: "chip" }); chip.style.background = COLORS[w];
@@ -396,7 +395,7 @@ if (!live) {
   setStatus("local");
   $("#foot").textContent = "No tally address is set in this page, so only your own votes show. Set ENDPOINT at the top of the script to share votes.";
 } else {
-  $("#foot").textContent = "Each browser can hold one vote per colour pair. Votes are anonymous.";
+  $("#foot").textContent = "Each browser can hold one vote per color pair. Votes are anonymous.";
   refresh();
   setInterval(refresh, REFRESH_MS);
 }
