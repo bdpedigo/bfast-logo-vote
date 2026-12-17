@@ -14,6 +14,7 @@
     --page2: #DED9D1;
     --blue: #6464FF;
     --maroon: #CD0F55;
+    --orange: #FF6E00;
     --font: 'Allen Institute', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
@@ -58,7 +59,7 @@
   .cell:hover { background: var(--page1); }
   .cell.empty { background: repeating-linear-gradient(45deg, #fff 0 6px, var(--page1) 6px 12px); }
   .cell svg { width: 84px; height: 84px; display: block; }
-  .cell.voted-up { background: rgba(100,100,255,.09); }
+  .cell.voted-up { background: rgba(255,110,0,.10); }
   .cell.voted-down { background: rgba(0,0,0,.04); }
   .cell.voted-down svg { opacity: .45; }
 
@@ -68,7 +69,7 @@
           padding: 3px 8px 3px 6px; cursor: pointer; min-width: 44px; justify-content: center; line-height: 1; }
   .vbtn svg { width: 12px; height: 12px; }
   .vbtn:hover { border-color: var(--gray1); color: var(--ink); }
-  .vbtn.up[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .vbtn.up[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #fff; }
   .vbtn.down[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
   .vbtn:focus-visible, .tabs button:focus-visible, .ghost:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
@@ -103,7 +104,7 @@
     <use href="#wm1" fill="#737373"/><use href="#wm2" fill="#000000"/>
   </svg>
   <h1>Which colour pair should the BFAST wheel use?</h1>
-  <p class="lede">Vote each pair up or down. You can vote on as many as you like. Click a highlighted arrow again to take your vote back. The arrows next to each colour name vote the whole row or column at once. Your votes are remembered in this browser.</p>
+  <p class="lede">Vote on as many as you like. Can vote on an entire column or row. Exact logo may change, we are focused on the colors.</p>
 </header>
 
 <main>
